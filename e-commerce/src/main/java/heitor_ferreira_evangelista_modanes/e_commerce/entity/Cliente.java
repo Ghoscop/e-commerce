@@ -9,7 +9,7 @@ import java.util.UUID;
 
 
 @Entity
-@Table (name = "Cliente")
+@Table(name = "Cliente")
 public class Cliente {
 
     @Id
@@ -25,17 +25,17 @@ public class Cliente {
     private String telefone;
 
     @NotBlank
-    @Column (unique = true)
+    @Column(unique = true)
     private String email;
 
-    @Column (unique = true)
+    @Column(unique = true)
     @NotBlank
     private String cpf;
 
-    @OneToMany (mappedBy = "cliente", cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "cliente", cascade = CascadeType.ALL)
     private List<Endereco> enderecos;
 
-    @OneToMany (mappedBy = "cliente")
+    @OneToMany(mappedBy = "cliente")
     private List<Pedido> pedidos;
 
     @Override
@@ -86,8 +86,16 @@ public class Cliente {
         return pedidos;
     }
 
+    public void setPedidos(List<Pedido> pedidos) {
+        this.pedidos = pedidos;
+    }
+
     public String getCpf() {
         return cpf;
+    }
+
+    public void setCpf(String cpf) {
+        this.cpf = cpf;
     }
 
     public String getTelefone() {
@@ -96,13 +104,5 @@ public class Cliente {
 
     public void setTelefone(String telefone) {
         this.telefone = telefone;
-    }
-
-    public void setCpf(String cpf) {
-        this.cpf = cpf;
-    }
-
-    public void setPedidos(List<Pedido> pedidos) {
-        this.pedidos = pedidos;
     }
 }
