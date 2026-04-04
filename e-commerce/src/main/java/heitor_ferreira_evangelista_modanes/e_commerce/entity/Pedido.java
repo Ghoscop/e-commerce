@@ -1,5 +1,8 @@
 package heitor_ferreira_evangelista_modanes.e_commerce.entity;
 
+import com.fasterxml.jackson.annotation.JsonIdentityInfo;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+import com.fasterxml.jackson.annotation.ObjectIdGenerators;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
@@ -9,6 +12,10 @@ import java.util.UUID;
 
 @Entity
 @Table(name = "pedido")
+@JsonIdentityInfo(
+        generator = ObjectIdGenerators.PropertyGenerator.class,
+        property = "id"
+)
 public class Pedido {
 
     @Id
@@ -17,13 +24,13 @@ public class Pedido {
 
     private LocalDateTime data;
 
+    private double total;
+
     @Enumerated(EnumType.STRING)
     private Status status;
 
     @ManyToOne
     private Cliente cliente;
-
-    private double total;
 
     @OneToOne
     private Endereco endereco;

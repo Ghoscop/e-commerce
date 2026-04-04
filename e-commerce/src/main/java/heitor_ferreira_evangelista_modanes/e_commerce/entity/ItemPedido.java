@@ -1,7 +1,11 @@
 package heitor_ferreira_evangelista_modanes.e_commerce.entity;
 
+import com.fasterxml.jackson.annotation.JsonIdentityInfo;
+import com.fasterxml.jackson.annotation.ObjectIdGenerators;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
 import java.util.Objects;
@@ -10,16 +14,21 @@ import java.util.UUID;
 @Entity
 @Data
 @Table(name = "item_pedido")
+@JsonIdentityInfo(
+        generator = ObjectIdGenerators.PropertyGenerator.class,
+        property = "id"
+)
 public class ItemPedido {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
-    @NotEmpty
+    @NotNull
+    @Min(1)
     private int quantidade;
 
-    @NotEmpty
+    @NotNull
     private Double precoUnitario;
 
     @ManyToOne
