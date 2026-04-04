@@ -9,10 +9,10 @@ import java.util.UUID;
 
 @Entity
 @Data
-@Table(name = "Produto")
+@Table(name = "produto")
 public class Produto {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
     private String nome;

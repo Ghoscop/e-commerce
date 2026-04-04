@@ -9,11 +9,11 @@ import java.util.UUID;
 
 @Entity
 @Data
-@Table(name = "ItemPedido")
+@Table(name = "item_pedido")
 public class ItemPedido {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
     @NotEmpty
